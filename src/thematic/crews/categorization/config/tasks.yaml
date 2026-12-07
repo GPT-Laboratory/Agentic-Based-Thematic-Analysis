@@ -1,0 +1,32 @@
+build_categories:
+  description: >
+    Below are the sub-categories developed from the {unit_plural}. Each block is:
+    SUBCATEGORY_ID | name | definition | number of items | example items
+
+    ---- SUB-CATEGORIES START ----
+    {subcategories_block}
+    ---- SUB-CATEGORIES END ----
+
+    Research question: {research_question}
+
+    Task: group the sub-categories into higher-order categories (themes).
+    Rules:
+    1. Every sub-category ID must appear in exactly one category, unless it
+       truly fits nowhere - then list it in "unassigned_subcategory_ids".
+    2. Use the sub-category IDs EXACTLY as written (e.g. SC003). Never invent IDs.
+    3. Aim for roughly {target_categories} categories; fewer, well-defined
+       categories are better than many thin ones.
+    4. NAME: each category name is a short label of at most
+       {max_label_words} word(s) - a noun or noun phrase such as "Autonomy",
+       "Social connection" or "Wellbeing". It must NOT be a sentence, must not
+       contain a verb clause, colon, comma or long "and/of the" chains.
+       Then give a definition stating the category's scope and boundaries, and
+       an analytic narrative (3-6 sentences) explaining the pattern and how it
+       answers the research question - all explanation goes there, not in the
+       name.
+    5. Write in {output_language}.
+  expected_output: >
+    A JSON object with "categories" (list of objects with "name" (max
+    {max_label_words} words), "definition",
+    "subcategory_ids", "narrative") and "unassigned_subcategory_ids" (list).
+  agent: category_developer

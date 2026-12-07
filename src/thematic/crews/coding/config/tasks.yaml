@@ -1,0 +1,79 @@
+summarize_segment:
+  description: >
+    Read the following data segment (ID: {segment_id}) carefully.
+
+    ---- SEGMENT START ----
+    {segment_text}
+    ---- SEGMENT END ----
+
+    Write a faithful summary of 2-4 sentences in {output_language} and list the
+    distinct meaningful points the participant makes. Do not interpret beyond
+    the text, do not add outside knowledge, and do not judge the participant.
+    If the segment contains nothing meaningful for the research question, say
+    so in the summary.
+  expected_output: >
+    A JSON object with "summary" (string) and "key_points" (list of strings).
+  agent: summarizer
+
+code_segment:
+  description: >
+    Perform open coding of data segment {segment_id}.
+
+    Use the summary produced by the Summarizer (in your context) to understand
+    the segment, but ground every code in the ORIGINAL text below.
+
+    ---- ORIGINAL SEGMENT START ----
+    {segment_text}
+    ---- ORIGINAL SEGMENT END ----
+
+    Research question: {research_question}
+
+    Rules:
+    1. {coding_instruction}
+    2. Each code is ONE short line (max ~10 words) that condenses meaning; it is
+       a label, not a sentence-long summary.
+    3. Each code has a one-sentence description.
+    4. Each code has a supporting_quote copied EXACTLY (verbatim) from the
+       original segment - not from the summary. {tool_instruction}
+    5. Mark code_type as "semantic" (explicit meaning) or "latent"
+       (underlying meaning).
+    6. Write codes in {output_language}.
+  expected_output: >
+    A JSON object with "codes": a list of objects with "code", "description",
+    "supporting_quote" and "code_type".
+  agent: open_coder
+  context:
+    - summarize_segment
+
+extract_key_points:
+  description: >
+    Identify the key point of data segment {segment_id}.
+
+    Use the summary produced by the Summarizer (if it is in your context) only
+    to understand the segment. The key point must be copied from the ORIGINAL
+    text below, never from the summary.
+
+    ---- ORIGINAL SEGMENT START ----
+    {segment_text}
+    ---- ORIGINAL SEGMENT END ----
+
+    Research question: {research_question}
+
+    Rules:
+    1. {key_point_instruction}
+    2. A key point is ONE continuous passage of the original text (a phrase,
+       a sentence or a few consecutive sentences) that carries the core
+       meaning relevant to the research question.
+    3. Copy it EXACTLY, character for character: same words, same order, same
+       spelling and punctuation. Do NOT paraphrase, shorten with "...",
+       translate, correct grammar, or add or remove any word.
+    4. Keep it as short as possible, but long enough to be understood on its
+       own.
+    5. Give a one-sentence description of what the key point expresses.
+       {tool_instruction}
+  expected_output: >
+    A JSON object with "key_points": a list of objects with "key_point" (the
+    exact passage copied from the original text) and "description".
+  agent: key_point_extractor
+  context:
+    - summarize_segment

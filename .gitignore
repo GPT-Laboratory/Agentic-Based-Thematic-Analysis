@@ -1,0 +1,20 @@
+# Secrets - never upload
+.env
+**/.env
+
+# Run outputs (contain the analysed data and model outputs)
+runs/
+**/runs/
+**/_tmp_results.xlsx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Local archives
+*.zip

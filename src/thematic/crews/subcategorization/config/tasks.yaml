@@ -1,0 +1,34 @@
+build_subcategories:
+  description: >
+    Below is a list of {unit_plural} (batch {batch_label}). Each line is:
+    ID | {unit_singular} | description
+
+    ---- ITEMS START ----
+    {codes_block}
+    ---- ITEMS END ----
+
+    {existing_block}
+
+    Research question: {research_question}
+
+    Task: group these {unit_plural} into sub-categories, based on their
+    meaning.
+    Rules:
+    1. Every ID above must appear in exactly one sub-category, unless the item
+       truly fits nowhere - then list its ID in "unassigned_code_ids".
+    2. Use the IDs EXACTLY as written (e.g. C0003-1). Never invent IDs.
+    3. A sub-category normally contains 2 or more items; a single-item
+       sub-category is allowed only for a distinct, important idea.
+    4. NAME: each sub-category name is a short label of at most
+       {max_label_words} word(s) - a noun or noun phrase such as "Isolation",
+       "Job security" or "Flexibility". It must NOT be a sentence, must not
+       contain a verb clause, colon, comma or "and/of the" chains.
+       DEFINITION: one to two sentences stating what unites its items - all
+       explanation goes here, not in the name.
+    5. Sub-categories must be internally coherent and distinct from each other.
+    6. Write in {output_language}.
+  expected_output: >
+    A JSON object with "subcategories" (list of objects with "name" (max
+    {max_label_words} words),
+    "definition", "code_ids" (the item IDs)) and "unassigned_code_ids" (list).
+  agent: subcategory_developer
