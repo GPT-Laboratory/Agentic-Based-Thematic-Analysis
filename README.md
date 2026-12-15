@@ -181,5 +181,3 @@ The exact settings of every run are stored in its `run_config.json`.
 * **Human reference data** of the study are not included in this repository;
   they are available from the original publications.
 
-
-<Add a license, e.g. MIT.>
